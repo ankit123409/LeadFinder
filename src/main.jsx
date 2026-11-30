@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { Search, MapPin, Phone, Globe, Mail, ExternalLink, Send, Filter, Loader2, Building2, X, MessageCircle } from 'lucide-react';
 import './style.css';
 
-const API = 'https://leadfinderbackendgenretor.vercel.app/api/find-businesses';
-const SEND_EMAIL_API = 'https://leadfinderbackendgenretor.vercel.app/api/send-email';
+const API = import.meta.env.VITE_BUSINESS_API_URL || 'https://leadfinderbackendgenretor.vercel.app/api/find-businesses';
+const SEND_EMAIL_API = '/api/send-email';
 const WHATSAPP_STORAGE_KEY = 'leadfinder.whatsappOutreach';
 
 function isIndianLocation(city = '', address = '') {
@@ -142,7 +142,7 @@ function App() {
       setData(result);
       setSelected(null);
     } catch (e) {
-      setError(`${e.message}. Check that your backend is running on localhost:8001 and CORS permits this Vite origin.`);
+      setError(`${e.message}. Check that the business search API is available and permits this app's origin.`);
     } finally { setLoading(false); setSending(false); }
   }
 
@@ -163,7 +163,7 @@ function App() {
     : eligibleWhatsAppBusinesses.length ? 'All WhatsApp leads opened' : 'No eligible WhatsApp leads';
 
   return <div className="app-shell">
-    <header className="topbar"><div className="brand"><span className="brand-icon"><Building2 size={20}/></span><div><b>LeadFinder</b><small>Business outreach workspace</small></div></div><span className="api-pill"><span className="dot"/> Local API</span></header>
+    <header className="topbar"><div className="brand"><span className="brand-icon"><Building2 size={20}/></span><div><b>LeadFinder</b><small>Business outreach workspace</small></div></div><span className="api-pill"><span className="dot"/> Business API</span></header>
     <main>
       <section className="hero"><div><p className="eyebrow">PROSPECTING WORKSPACE</p><h1>Find local businesses.</h1><p className="subtitle">Discover prospects, review their online presence, and prepare outreach.</p></div></section>
       <section className="search-panel"><form onSubmit={e=>{e.preventDefault();searchBusinesses(false)}} className="search-form">
