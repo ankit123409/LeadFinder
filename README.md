@@ -3,9 +3,9 @@
 ## Deploy to Vercel
 1. Import this repository into Vercel and keep the project root set to the repository root. `npm run build` creates the `dist` output, and `vercel.json` configures client-side route fallback.
 2. In Vercel project settings, add `RESEND_API_KEY` and `EMAIL_FROM` for the environments where you want email sending enabled. `EMAIL_FROM` must be a sender address verified with Resend. Redeploy after setting or changing environment variables.
-3. Deploy. The email button uses this deployment's `/api/send-email` serverless function.
+3. Deploy. Email and business searches use this deployment's `/api/send-email` and `/api/find-businesses` serverless functions. The search function proxies to the separate search service server-to-server, avoiding browser CORS restrictions.
 
-Business search is provided by a separate API service. By default, the app uses the existing hosted search endpoint. To use another service, set `VITE_BUSINESS_API_URL` to its full `/api/find-businesses` URL in Vercel before deploying. That service must allow requests from the deployed app's origin.
+Business search is provided by a separate API service. By default, the proxy uses the existing hosted search endpoint. To use another service, set `BUSINESS_API_URL` to its full `/api/find-businesses` URL in Vercel. Redeploy after changing the value.
 
 ## Start
 1. In one terminal, start the API server (configure Resend environment variables if you want to send email):

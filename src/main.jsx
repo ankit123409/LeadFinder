@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { Search, MapPin, Phone, Globe, Mail, ExternalLink, Send, Filter, Loader2, Building2, X, MessageCircle } from 'lucide-react';
 import './style.css';
 
-const API = import.meta.env.VITE_BUSINESS_API_URL || 'https://leadfinderbackendgenretor.vercel.app/api/find-businesses';
+const API = '/api/find-businesses';
 const SEND_EMAIL_API = '/api/send-email';
 const WHATSAPP_STORAGE_KEY = 'leadfinder.whatsappOutreach';
 
@@ -142,7 +142,7 @@ function App() {
       setData(result);
       setSelected(null);
     } catch (e) {
-      setError(`${e.message}. Check that the business search API is available and permits this app's origin.`);
+      setError(`${e.message}. Check that the business search service is available.`);
     } finally { setLoading(false); setSending(false); }
   }
 
