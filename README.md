@@ -38,3 +38,8 @@ The business search UI also expects a separate service at `POST /api/find-busine
 Business cards with a valid phone number show a green **WhatsApp** button. It opens a prefilled Click-to-Chat message in a new tab; review and send it manually in WhatsApp. No WhatsApp message is sent automatically. **Open next WhatsApp chat** opens one eligible lead per click, and the dashboard stores the **WhatsApp opened** status in browser localStorage.
 
 Indian numbers are normalized to include country code `91` when the selected city or business address identifies India. Other local numbers are not assigned a guessed country code; include an international prefix (`+` or `00`) for those numbers.
+
+## AI Outreach Mode
+After a search, enable **AI Outreach Mode** to select and filter returned businesses, review and edit per-business WhatsApp and email drafts, and process selected or all eligible contacts through an explicit one-at-a-time queue. Drafts are personalized in the frontend from the returned business name, category, city, website and email details; no separate AI provider or API is configured. Existing `emailDraft` data returned by the search API is used when available, and otherwise a local personalized draft is prepared.
+
+Queue actions open WhatsApp Click-to-Chat or the user's email application; they do not automatically send those messages. Statuses distinguish pending, opened, manually confirmed as contacted/sent, and skipped, and are stored in browser localStorage. The existing per-business **Send email using API** action remains available in the draft editor and sends through `/api/send-email` when configured.
