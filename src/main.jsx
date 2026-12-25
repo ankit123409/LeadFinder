@@ -352,7 +352,7 @@ function App() {
   return <div className="app-shell">
     <header className="topbar"><div className="brand"><span className="brand-icon"><Building2 size={20}/></span><div><b>LeadFinder</b><small>Business outreach workspace</small></div></div><span className="api-pill"><span className="dot"/> Business API</span></header>
     <main>
-      <section className="hero"><div><p className="eyebrow">PROSPECTING WORKSPACE</p><h1>Find local businesses.</h1><p className="subtitle">Discover prospects, review their online presence, and prepare outreach.</p></div></section>
+      <section className="hero"><div><p className="eyebrow">PROSPECTING WORKSPACE</p><h1>Find <span>local businesses.</span></h1><p className="subtitle">Discover prospects, review their online presence, and prepare outreach.</p></div></section>
       <section className="search-panel"><form onSubmit={event => { event.preventDefault(); searchBusinesses(false); }} className="search-form">
         <label>City<input value={city} onChange={event => setCity(event.target.value)} placeholder="e.g. Vapi" required/></label>
         <label>Business category<input value={category} onChange={event => setCategory(event.target.value)} placeholder="e.g. phone repair shop" required/></label>
@@ -491,7 +491,7 @@ function App() {
         {selectedBusiness.googleMapsUrl && <a className="map-link" href={selectedBusiness.googleMapsUrl} target="_blank" rel="noreferrer">Open Google Maps <ExternalLink size={15}/></a>}
       </div>
     </div></div>}
-    <footer>LeadFinder · Connected to <code>localhost:8001</code></footer>
+    {/* <footer>LeadFinder · Connected to <code>localhost:8001</code></footer> */}
   </div>;
 }
 
